@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCraft — Study Smarter</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="frontend/assets/css/landingpage.css">
+  <link rel="stylesheet" href="frontend/assets/css/themeToggle.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home">
+      <img src="frontend/assets/images/StudyKitLogo.png" alt="StudyCraft" class="nav-logo-img">
+      <span>StudyCraft</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home"     class="nav-link active">Home</a>
+      <a href="#about"    class="nav-link">About</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#how"      class="nav-link">How It Works</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="theme-toggle-wrapper" style="background: transparent; border: none; padding: 0; gap: 8px;">
+        <input type="checkbox" id="themeToggle" class="theme-toggle" data-theme-toggle>
+        <i class="fa-solid fa-moon" style="font-size: 0.9rem; color: var(--text-2);"></i>
+        <i class="fa-solid fa-sun" style="font-size: 0.9rem; color: var(--text-2);"></i>
+      </div>
+      <a href="frontend/loginpage.html" class="btn-outline">Log In</a>
+      <a href="frontend/loginpage.html" class="btn-primary-sm">Get Started</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home"     class="mobile-link">Home</a>
+    <a href="#about"    class="mobile-link">About</a>
+    <a href="#features" class="mobile-link">Features</a>
+    <a href="#how"      class="mobile-link">How It Works</a>
+    <a href="frontend/loginpage.html" class="mobile-cta">
+  Get Started →
+</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="home" class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-inner">
+
+    <div class="hero-text">
+      <div class="hero-badge">
+        <i class="fa-solid fa-bolt"></i>
+        Study Platform
+      </div>
+      <h1>
+        Study <span class="gradient-text">Smarter</span>,<br>
+        Not Harder
+      </h1>
+      <p>
+        Transform your notes into interactive quizzes, smart flashcards, and concise summaries in seconds.
+
+      </p>
+      <div class="hero-actions">
+        <a href="frontend/loginpage.html" class="btn-hero">
+          <i class="fa-solid fa-rocket"></i>
+          Start for Free
+        </a>
+        <a href="#features" class="btn-ghost-hero">
+          See Features
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>500+</strong>
+          <span>Students</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong>3</strong>
+          <span>Study Tools</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong>98%</strong>
+          <span>Satisfaction</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING UI PREVIEW -->
+    <div class="hero-ui">
+
+      <div class="ui-card ui-card-main">
+        <div class="ui-card-header">
+          <div class="ui-dot green"></div>
+          <span>Flashcard Generator</span>
+        </div>
+        <div class="ui-card-body">
+          <div class="ui-flip-card">
+            <div class="ui-flip-inner">
+              <div class="ui-flip-front">
+                <small>Question</small>
+                <p>What is photosynthesis?</p>
+              </div>
+              <div class="ui-flip-back">
+                <small>Answer</small>
+                <p>Process by which plants convert light into energy using CO₂ and water.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ui-card-controls">
+            <button>←</button>
+            <span>1 / 8</span>
+            <button>→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui-card ui-card-sm ui-card-top">
+        <div class="ui-dot purple"></div>
+        <div>
+          <div class="ui-label">Quiz Generated</div>
+          <div class="ui-value">10 Questions · Mixed</div>
+        </div>
+        <div class="ui-score">92%</div>
+      </div>
+
+      <div class="ui-card ui-card-sm ui-card-bottom">
+        <div class="ui-dot blue"></div>
+        <div>
+          <div class="ui-label">Summary Ready</div>
+          <div class="ui-value">Biology Ch. 4 · 4 sentences</div>
+        </div>
+        <i class="fa-solid fa-check ui-check"></i>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="about reveal">
+  <div class="section-inner">
+
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Students studying">
+      <div class="about-img-badge">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Built for Students</span>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-label">About StudyCraft</div>
+      <h2>A smarter way to <span class="gradient-text">retain knowledge</span></h2>
+      <p>StudyCraft enhances everyday study habits by letting you upload notes and instantly convert them into interactive learning materials.
+</p>
+      <p>Built for modern learners, our platform enhances productivity, improves retention, and makes studying more engaging and efficient.</p>
+      <div class="about-checks">
+        <div class="about-check"><i class="fa-solid fa-circle-check"></i> Upload any text or document</div>
+        <div class="about-check"><i class="fa-solid fa-circle-check"></i> Generate content in seconds</div>
+        <div class="about-check"><i class="fa-solid fa-circle-check"></i> Track your study progress</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section id="features" class="features reveal">
+  <div class="section-inner section-col">
+
+    <div class="section-header-center">
+      <div class="section-label">Core Features</div>
+      <h2>Everything you need to <span class="gradient-text">study effectively</span></h2>
+      <p>Three powerful AI tools in one seamless platform.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature-card reveal-card">
+        <div class="feature-icon blue">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <h3>Smart Flashcards</h3>
+        <p>Upload your notes and instantly generate interactive flashcards. Flip through them to boost active recall and long-term memory.</p>
+        <a href="frontend/assets/sidebarfeatures/flashcard.html" class="feature-link">
+          Try it → <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="feature-card feature-card-highlight reveal-card">
+        <div class="feature-icon purple">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <h3>Quiz Generator</h3>
+        <p>Automatically create MCQ, True/False, and fill-in-the-blank quizzes from any content. Get instant scores and feedback.</p>
+        <a href="frontend/assets/sidebarfeatures/Quizgenerator.html" class="feature-link">
+          Try it → <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <div class="feature-badge">Most Used</div>
+      </div>
+
+      <div class="feature-card reveal-card">
+        <div class="feature-icon green">
+          <i class="fa-solid fa-file-lines"></i>
+        </div>
+        <h3>Smart Summaries</h3>
+        <p>Condense lengthy notes into concise, readable summaries. Choose between paragraph, bullet point, or key point styles.</p>
+        <a href="frontend/assets/sidebarfeatures/Summarize.html" class="feature-link">
+          Try it → <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section id="how" class="how reveal">
+  <div class="section-inner section-col">
+
+    <div class="section-header-center">
+      <div class="section-label">How It Works</div>
+      <h2>Three steps to <span class="gradient-text">better studying</span></h2>
+    </div>
+
+    <div class="steps">
+
+      <div class="step reveal-card">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fa-solid fa-upload"></i></div>
+        <h3>Upload Your Notes</h3>
+        <p>Paste text or upload a .txt, .pdf, or .docx file — any content works.</p>
+      </div>
+
+      <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+      <div class="step reveal-card">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Generates Content</h3>
+        <p>Our instantly creates flashcards, quizzes, or summaries from your material.</p>
+      </div>
+
+      <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+      <div class="step reveal-card">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3>Study & Retain</h3>
+        <p>Review your personalized materials and track progress on your dashboard.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== CTA BANNER ===================== -->
+<section class="cta-banner reveal">
+  <div class="cta-orb"></div>
+  <div class="cta-inner">
+    <h2>Ready to study smarter?</h2>
+    <p>Join hundreds of students already using StudyCraft to ace their exams.</p>
+    <a href="frontend/loginpage.html" class="btn-hero">
+      <i class="fa-solid fa-rocket"></i>
+      Get Started Free
+    </a>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="brand-carousel" aria-hidden="false">
+    <div class="carousel-track">
+      <div class="brand-item">
+        <img src="frontend/assets/images/logo1.png" alt="Mandaue City College">
+        <div class="brand-name">Mandaue City College</div>
+      </div>
+      <div class="brand-item">
+        <img src="frontend/assets/images/logo2.png" alt="Mandaue City College">
+        <div class="brand-name">School of Business</div>
+      </div>
+      <div class="brand-item">
+        <img src="frontend/assets/images/logo3.png" alt="School C">
+        <div class="brand-name">School of Technology</div>
+      </div>
+      <div class="brand-item">
+        <img src="frontend/assets/images/logo4.png" alt="School D">
+        <div class="brand-name">School of Education</div>
+      </div>
+      <div class="brand-item">
+        <img src="frontend/assets/images/logo5.png" alt="School E">
+        <div class="brand-name">Mandaue City</div>
+      </div> 
+      
+    </div>
+  </div>
+
+  <div class="footer-contact">
+    <div>
+      <span class="footer-contact-label">Need study support?</span>
+      <h2>Contact us</h2>
+    </div>
+    <a href="frontend/loginpage.html" class="footer-contact-btn">
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="footer-main">
+    <div class="footer-column footer-brand-column">
+      <p class="footer-brand-text">The agency for impatient brands</p>
+      <img src="frontend/assets/images/StudyKitLogo.png" alt="StudyCraft" class="nav-logo-img">
+    </div>
+
+    <div class="footer-column">
+      <p class="footer-title">MANDAUE CITY CEBU</p>
+      <p>Mandaue City College</p>
+    </div>
+
+    <div class="footer-column">
+      <p class="footer-title">Developers</p>
+      <p>Chris Manlunas<br>Jefsan Abesia</p>
+      <p class="footer-title">Documents</p>
+      <p>Jobert Tayasan<br>Bruce Maco <br>Princess Figueroa </p> 
+    </div>
+
+    <div class="footer-column footer-newsletter-column">
+      <p class="footer-title">Want to be the smartest in your pocket?</p>
+      <a class="footer-link-block" href="mailto:ivanmanlunas43@gmail.com">ivanmanlunas43@gmail.com</a>
+      <p class="footer-subtext">Follow us</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-copy">© 2026 StudyCraft · Capstone Project</p>
+</footer>
+
+<script src="frontend/assets/js/landingpage.js"></script>
+<script src="frontend/assets/js/themeToggle.js"></script>
+</body>
+</html>

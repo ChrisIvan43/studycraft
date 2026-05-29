@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCraft — Summarizer</title>
+  <link rel="stylesheet" href="../css/Summarize.css">
+  <link rel="stylesheet" href="../css/themeToggle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+</head>
+
+<body>
+<div class="dashboard">
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="page-title">
+        <i class="fa-solid fa-file-lines"></i>
+        <div>
+          <h1>Smart Summarizer</h1>
+          <p>Upload a file and extract keywords or bullet points instantly</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="avatar" title="Admin">A</div>
+      </div>
+    </header>
+
+    <!-- ===================== LAYOUT ===================== -->
+    <div class="sm-layout">
+
+      <!-- LEFT PANEL -->
+      <div class="sm-left">
+
+        <!-- UPLOAD CARD -->
+        <div class="glass-box">
+          <h3><i class="fa-solid fa-upload"></i> Upload File</h3>
+          <p class="box-sub">Supports .txt, .pdf, .docx files.</p>
+
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-zone-inner">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span class="uz-title">Drop your file here</span>
+              <span class="uz-sub">or click to browse</span>
+            </div>
+          </div>
+
+          <input type="file" id="fileInput" accept=".txt,.pdf,.docx,.md" hidden>
+
+          <div class="file-chip" id="fileChip" style="display:none;">
+            <i class="fa-solid fa-file-lines"></i>
+            <span id="fileChipName"></span>
+            <button class="chip-remove" id="removeFile">×</button>
+          </div>
+
+          <div class="file-meta" id="fileMeta" style="display:none;">
+            <span id="fileWordCount"><i class="fa-solid fa-font"></i> 0 words</span>
+            <span id="fileCharCount"><i class="fa-solid fa-keyboard"></i> 0 chars</span>
+          </div>
+        </div>
+
+        <div class="glass-box chat-card">
+          <h3><i class="fa-solid fa-comments"></i> Hello Chat</h3>
+          <p>Use this summary page as your study buddy: upload notes and see the key ideas at a glance.</p>
+        </div>
+
+        <!-- SETTINGS CARD -->
+        <div class="glass-box">
+          <h3><i class="fa-solid fa-sliders"></i> Settings</h3>
+
+          <div class="setting-row">
+            <label for="outputMode">Output Mode</label>
+            <select id="outputMode">
+              <option value="keywords">🔑 Keywords</option>
+              <option value="bullets" selected>• Bullet Points</option>
+              <option value="both">🔑 + • Both</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="useAIMode">AI Mode</label>
+            <div class="toggle-wrap">
+              <input type="checkbox" id="useAIMode">
+              <label for="useAIMode">Use AI-enhanced summarization</label>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <label for="summaryLength">Detail Level</label>
+            <select id="summaryLength">
+              <option value="short">Short — Top 5</option>
+              <option value="medium" selected>Medium — Top 10</option>
+              <option value="long">Detailed — Top 15</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" id="summarizeBtn" onclick="runSummarize()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Generate Summary
+          </button>
+        </div>
+
+        <!-- STATS CARD -->
+        <div class="glass-box stats-card" id="statsCard" style="display:none;">
+          <h3><i class="fa-solid fa-chart-bar"></i> Stats</h3>
+          <div class="stat-row">
+            <span class="label">File Words</span>
+            <span class="value" id="statInput">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Keywords Found</span>
+            <span class="value" id="statKeywords">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Bullet Points</span>
+            <span class="value" id="statBullets">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Reduction</span>
+            <span class="value" id="statReduction">—</span>
+          </div>
+        </div>
+
+        <!-- TIPS -->
+        <div class="glass-box">
+          <h3><i class="fa-solid fa-lightbulb"></i> Tips</h3>
+          <ul class="tips-list">
+            <li><i class="fa-solid fa-file-pdf"></i> Works great with lecture notes & textbooks</li>
+            <li><i class="fa-solid fa-tags"></i> Keywords mode extracts the most important terms</li>
+            <li><i class="fa-solid fa-list"></i> Bullet mode gives concise key sentences</li>
+            <li><i class="fa-solid fa-copy"></i> Copy your results to use anywhere</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="sm-right">
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">
+            <i class="fa-solid fa-file-arrow-up"></i>
+          </div>
+          <h3>Upload a file to get started</h3>
+          <p>Upload any .txt, .pdf, or .docx file and we'll extract the key information for you.</p>
+        </div>
+
+        <!-- LOADING -->
+        <div id="loadingState" class="loading-state" style="display:none;">
+          <div class="spinner"></div>
+          <p>Analyzing your file<span class="dots"></span></p>
+        </div>
+
+        <!-- RESULT AREA -->
+        <div id="resultArea" style="display:none;">
+
+          <!-- KEYWORDS SECTION -->
+          <div class="result-card" id="keywordsSection" style="display:none;">
+            <div class="result-card-header">
+              <div class="result-card-title">
+                <i class="fa-solid fa-tags"></i>
+                <h3>Keywords</h3>
+                <span class="result-count" id="keywordsCount">0</span>
+              </div>
+              <button class="btn-copy-sm" onclick="copySection('keywords')">
+                <i class="fa-solid fa-copy"></i> Copy
+              </button>
+            </div>
+            <div class="keywords-wrap" id="keywordsWrap"></div>
+          </div>
+
+          <!-- BULLETS SECTION -->
+          <div class="result-card" id="bulletsSection" style="display:none;">
+            <div class="result-card-header">
+              <div class="result-card-title">
+                <i class="fa-solid fa-list-ul"></i>
+                <h3>Key Points</h3>
+                <span class="result-count" id="bulletsCount">0</span>
+              </div>
+              <button class="btn-copy-sm" onclick="copySection('bullets')">
+                <i class="fa-solid fa-copy"></i> Copy
+              </button>
+            </div>
+            <ul class="bullets-list" id="bulletsList"></ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastMsg">Done</span>
+</div>
+
+<script src="../js/Summarize.js"></script>
+<script src="../js/themeToggle.js"></script>
+</body>
+</html>

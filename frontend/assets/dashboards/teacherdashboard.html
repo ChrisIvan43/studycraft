@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCraft — Teacher Dashboard</title>
+  <link rel="stylesheet" href="../css/UserDashboard.css">
+  <link rel="stylesheet" href="../css/themeToggle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div class="dashboard">
+  <main class="main">
+    <header class="topbar">
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search classes, lessons, students..." aria-label="Search">
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" aria-label="Notifications" id="notifBtn">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="avatar" title="Teacher">T</div>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <div class="content">
+        <section class="welcome-card">
+          <h2>Welcome back, Teacher</h2>
+          <p>Manage classrooms, upload lecture notes, and generate learning materials for your students.</p>
+          <div class="welcome-meta">
+            <div class="welcome-meta-item">
+              <i class="fa-solid fa-circle"></i>
+              <span id="sessionTimer">Session: 0h 0m 0s</span>
+            </div>
+            <div class="welcome-meta-item">
+              <i class="fa-solid fa-circle"></i>
+              <span id="todayDate"></span>
+            </div>
+            <div class="welcome-meta-item">
+              <i class="fa-solid fa-circle"></i>
+              <span>2 classes active</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-box">
+          <div class="section-header">
+            <h3>Upload & Generate</h3>
+          </div>
+          <form id="uploadForm" class="upload-form">
+            <div class="input-row">
+              <label for="uploadFile">Lecture file</label>
+              <input type="file" id="uploadFile" name="file" accept=".txt,.md,.html,.htm" />
+            </div>
+            <div class="input-row">
+              <label for="uploadFeature">Generate</label>
+              <select id="uploadFeature">
+                <option value="summary">Summary</option>
+                <option value="flashcards">Flashcards</option>
+                <option value="quiz">Quiz</option>
+              </select>
+              <label for="uploadLength">Length</label>
+              <select id="uploadLength">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="long">Long</option>
+              </select>
+            </div>
+            <div class="input-row">
+              <label><input type="checkbox" id="uploadSave" checked /> Save generated material to my library</label>
+            </div>
+            <div class="input-row">
+              <button type="submit" id="uploadSubmit">Upload & Generate</button>
+            </div>
+          </form>
+          <div id="uploadResult" class="upload-result"></div>
+        </section>
+
+        <section class="glass-box">
+          <div class="section-header">
+            <h3>Teacher Tools</h3>
+            <a href="#" class="section-link">View All →</a>
+          </div>
+          <div class="quick-links">
+            <a class="quick-link" href="../VC/video_room.html">
+              <i class="fa-solid fa-chalkboard-user"></i>
+              <span>Create classroom</span>
+            </a>
+            <a class="quick-link" href="../assets/sidebarfeatures/Summarize.html" target="mainFrame">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Upload lecture notes</span>
+            </a>
+            <a class="quick-link" href="../assets/sidebarfeatures/Quizgenerator.html" target="mainFrame">
+              <i class="fa-solid fa-question"></i>
+              <span>Generate AI quizzes</span>
+            </a>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-header">
+            <h3>Recent teaching activity</h3>
+            <a href="#">View All →</a>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-dot green"></div>
+              <div class="activity-info">
+                <strong>Uploaded Chemistry notes</strong>
+                <small>AI summary created · 1 hour ago</small>
+              </div>
+              <span class="activity-badge badge-inprog">Live</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot blue"></div>
+              <div class="activity-info">
+                <strong>Published Physics quiz</strong>
+                <small>10 questions · 3 hours ago</small>
+              </div>
+              <span class="activity-badge badge-done">Sent</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot amber"></div>
+              <div class="activity-info">
+                <strong>Created study room</strong>
+                <small>Biology review · Yesterday</small>
+              </div>
+              <span class="activity-badge badge-review">Ready</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="right-panel">
+        <div class="glass-box analytics-box" id="analyticsBox"></div>
+        <div class="glass-box">
+          <h3>Classroom status</h3>
+          <div class="status-grid">
+            <div class="status-item"><strong>24</strong><span>Students online</span></div>
+            <div class="status-item"><strong>4</strong><span>Rooms active</span></div>
+            <div class="status-item"><strong>7</strong><span>Notes uploaded</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastMsg">Action complete</span>
+</div>
+
+<script src="../js/themeToggle.js"></script>
+<script src="../js/userpage.js"></script>
+<script src="../js/teacherDashboard.js"></script>
+</body>
+</html>

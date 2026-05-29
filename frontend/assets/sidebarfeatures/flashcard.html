@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCraft — Flashcards</title>
+  <link rel="stylesheet" href="../css/flashcard.css">
+  <link rel="stylesheet" href="../css/themeToggle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div class="dashboard">
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="page-title">
+        <i class="fa-solid fa-layer-group"></i>
+        <div>
+          <h1>Flashcard Generator</h1>
+          <p>Front = Question · Back = Answer · Click card to flip</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="avatar" title="Admin">A</div>
+      </div>
+    </header>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="fc-layout">
+
+      <!-- LEFT PANEL -->
+      <div class="fc-left">
+
+        <!-- UPLOAD CARD -->
+        <div class="glass-box upload-card">
+          <h3><i class="fa-solid fa-upload"></i> Upload Notes</h3>
+          <p class="box-sub">Supports .txt files. Best results with "Q: ... A: ..." format.</p>
+
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-zone-inner">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span class="upload-zone-title">Drop your file here</span>
+              <span class="upload-zone-sub">or click to browse</span>
+            </div>
+          </div>
+
+          <input type="file" id="fileInput" hidden>
+
+          <div id="fileName" class="file-chip" style="display:none;">
+            <i class="fa-solid fa-file-lines"></i>
+            <span id="fileNameText"></span>
+            <button class="chip-remove" id="removeFile" aria-label="Remove file">×</button>
+          </div>
+
+          <button class="btn-primary" id="generateBtn" onclick="generateFlashcards()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Generate Flashcards
+          </button>
+        </div>
+
+        <div class="glass-box chat-card">
+          <h3><i class="fa-solid fa-comments"></i> Hello Chat</h3>
+          <p>Need help with your study material? This page is ready for chat-style guidance while you build flashcards.</p>
+        </div>
+
+        <!-- CURRENT CARD PREVIEW -->
+        <div class="glass-box preview-box" id="cardPreviewBox" style="display:none;">
+          <h3><i class="fa-solid fa-eye"></i> Current Card</h3>
+          <div class="preview-section">
+            <span class="preview-label q-label">
+              <i class="fa-solid fa-circle-question"></i> Question
+            </span>
+            <p id="previewQuestion">—</p>
+          </div>
+          <div class="preview-divider"></div>
+          <div class="preview-section">
+            <span class="preview-label a-label">
+              <i class="fa-solid fa-circle-check"></i> Answer
+            </span>
+            <p id="previewAnswer">—</p>
+          </div>
+        </div>
+
+        <!-- STATS CARD -->
+        <div class="glass-box stats-card" id="statsCard" style="display:none;">
+          <h3><i class="fa-solid fa-chart-bar"></i> Session Stats</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-num" id="statTotal">0</span>
+              <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" id="statViewed">0</span>
+              <span class="stat-label">Viewed</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" id="statFlipped">0</span>
+              <span class="stat-label">Flipped</span>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Progress</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="bar">
+              <div class="fill" id="progressFill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIPS CARD -->
+        <div class="glass-box tips-card">
+          <h3><i class="fa-solid fa-lightbulb"></i> Tips</h3>
+          <ul class="tips-list">
+            <li><i class="fa-solid fa-rotate"></i> Front = Question · Back = Answer</li>
+            <li><i class="fa-solid fa-hand-pointer"></i> Click or press <kbd>Space</kbd> to flip</li>
+            <li><i class="fa-solid fa-keyboard"></i> <kbd>←</kbd> <kbd>→</kbd> to navigate cards</li>
+            <li><i class="fa-solid fa-file-lines"></i> Use "Q: ... A: ..." format for best results</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: FLASHCARD VIEWER -->
+      <div class="fc-right">
+
+        <!-- LOADING -->
+        <div id="loading" class="loading-state" style="display:none;">
+          <div class="spinner"></div>
+          <p>Generating flashcards<span class="dots"></span></p>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3>No flashcards yet</h3>
+          <p>Upload a file and click Generate. The front shows the question, the back shows the answer.</p>
+        </div>
+
+        <!-- SLIDER -->
+        <div id="flashcardSlider" class="slider" style="display:none;">
+
+          <!-- LABEL ROW -->
+          <div class="card-label">
+            <div class="card-label-left">
+              <span class="card-face-indicator showing-q" id="faceIndicator">
+                <i class="fa-solid fa-circle-question"></i> Question
+              </span>
+              <span class="card-label-tag">
+                <i class="fa-solid fa-rotate"></i> Click to flip
+              </span>
+            </div>
+            <span id="counter" class="card-counter">1 / 1</span>
+          </div>
+
+          <!-- CARD -->
+          <div class="card-viewport">
+            <div id="card" class="flashcard" role="button"
+                 aria-label="Flashcard, click to flip" tabindex="0">
+              <div class="card-inner">
+
+                <!-- FRONT: QUESTION (blue) -->
+                <div class="card-front">
+                  <div class="card-corner-badge q-badge">
+                    <i class="fa-solid fa-circle-question"></i> Question
+                  </div>
+                  <div class="card-body">
+                    <div class="card-text" id="cardFrontText"></div>
+                  </div>
+                  <div class="card-footer-hint">
+                    Tap to reveal the answer
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </div>
+                </div>
+
+                <!-- BACK: ANSWER (green) -->
+                <div class="card-back">
+                  <div class="card-corner-badge a-badge">
+                    <i class="fa-solid fa-circle-check"></i> Answer
+                  </div>
+                  <div class="card-body">
+                    <div class="card-text" id="cardBackText"></div>
+                  </div>
+                  <div class="card-footer-hint">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Tap to see the question
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTROLS -->
+          <div class="controls">
+            <button class="ctrl-btn" id="prevBtn" onclick="prevCard()" aria-label="Previous card">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Previous</span>
+            </button>
+            <div class="dot-track" id="dotTrack"></div>
+            <button class="ctrl-btn ctrl-btn-primary" id="nextBtn" onclick="nextCard()" aria-label="Next card">
+              <span>Next</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastMsg">Done</span>
+</div>
+
+<script src="../js/Flashcard.js"></script>
+<script src="../js/themeToggle.js"></script>
+</body>
+</html>

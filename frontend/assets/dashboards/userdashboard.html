@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCraft — Dashboard</title>
+  <link rel="stylesheet" href="../css/UserDashboard.css">
+  <link rel="stylesheet" href="../css/themeToggle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div class="dashboard">
+
+  <!-- Sidebar removed — provided by frameset/sidebar.html -->
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search subjects, notes..." aria-label="Search library">
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" aria-label="Notifications" id="notifBtn">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="avatar" title="Admin">A</div>
+      </div>
+    </header>
+
+    <div class="main-layout">
+
+      <!-- LEFT CONTENT -->
+      <div class="content">
+
+        <!-- WELCOME -->
+        <section class="welcome-card">
+          <h2>Hello, User</h2>
+          <p>Here's what's happening with your studies today.</p>
+          <div class="welcome-meta">
+            <div class="welcome-meta-item">
+              <i class="fa-solid fa-circle"></i>
+              <span id="sessionTimer">Session: 0h 0m 0s</span>
+            </div>
+            <div class="welcome-meta-item">
+              <i class="fa-solid fa-circle"></i>
+              <span id="todayDate"></span>
+            </div>
+            <div class="welcome-meta-item">
+              <i class="fa-solid fa-circle"></i>
+              <span>3 Tasks Due Today</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-box">
+          <div class="section-header">
+            <h3>Live Video Calls</h3>
+          </div>
+          <p>Start a direct student call or connect instantly with the admin support room.</p>
+          <div class="quick-links">
+            <a class="quick-link" href="../VC/video_room.html">
+              <i class="fa-solid fa-video"></i>
+              <span>Join / Start a user call</span>
+            </a>
+            <a class="quick-link" href="../VC/video_room.html">
+              <i class="fa-solid fa-user-shield"></i>
+              <span>Call admin room</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+        <section>
+          <div class="section-header">
+            <h3>Recent Activity</h3>
+            <a href="#">View All →</a>
+          </div>
+          <div class="activity-list">
+
+            <div class="activity-item">
+              <div class="activity-dot green"></div>
+              <div class="activity-info">
+                <strong>Completed Math Quiz #3</strong>
+                <small>Score: 92% · 2 hours ago</small>
+              </div>
+              <span class="activity-badge badge-done">Done</span>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-dot blue"></div>
+              <div class="activity-info">
+                <strong>Reviewed Biology Flashcards</strong>
+                <small>24 cards reviewed · 5 hours ago</small>
+              </div>
+              <span class="activity-badge badge-inprog">In Progress</span>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-dot amber"></div>
+              <div class="activity-info">
+                <strong>History Summary — WW2 Chapter</strong>
+                <small>Created · Yesterday</small>
+              </div>
+              <span class="activity-badge badge-review">Review</span>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ===================== RIGHT PANEL ===================== -->
+      <aside class="right-panel">
+
+        <!-- LIVE ANALYTICS -->
+        <div class="glass-box analytics-box" id="analyticsBox"></div>
+
+        <!-- CALENDAR -->
+        <div class="glass-box">
+          <h3>Calendar</h3>
+          <p class="cal-month-label" id="calMonthLabel"></p>
+          <div class="mini-calendar" id="miniCalendar"></div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastMsg">Action complete</span>
+</div>
+
+<script src="../js/themeToggle.js"></script>
+<script src="../js/userpage.js"></script>
+</body>
+</html>

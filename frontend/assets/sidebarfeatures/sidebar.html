@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidebar</title>
+  <link rel="stylesheet" href="../css/AdminDashboard.css">
+  <link rel="stylesheet" href="../css/themeToggle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+
+    <div>
+      <div class="sidebar-top">
+        <button class="toggle-btn" id="toggleBtn" aria-label="Toggle sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="logo">
+          <img src="../images/StudyKitLogo.png" alt="StudyCraft logo">
+          <span class="logo-text">StudyCraft</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">MAIN</div>
+      <nav class="nav">
+        <a class="nav-item" id="dashboardLink" href="../dashboards/userdashboard.html" target="mainFrame" data-tooltip="Dashboard" data-user-href="../dashboards/userdashboard.html" data-teacher-href="../dashboards/teacherdashboard.html" data-admin-href="../dashboards/admindashboard.html">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="../VC/video_room.html" target="mainFrame" data-tooltip="Video Call">
+          <i class="fa-solid fa-video"></i>
+          <span>Video Call</span>
+        </a>
+        <a class="nav-item" href="flashcard.html" target="mainFrame" data-tooltip="Flashcards">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Flashcards</span>
+        </a>
+        <a class="nav-item" href="Quizgenerator.html" target="mainFrame" data-tooltip="Quiz Generator">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Quiz Generator</span>
+        </a>
+        <a class="nav-item" href="Summarize.html" target="mainFrame" data-tooltip="Summarize">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Summarize</span>
+        </a>
+      </nav>
+
+      <div class="nav-section-label" id="teacherSectionLabel" style="display:none">TEACHER</div>
+      <nav class="nav" id="teacherNavSection" style="display:none">
+        <a class="nav-item" href="../VC/video_room.html" target="mainFrame" data-tooltip="Classrooms" id="navClassrooms">
+          <i class="fa-solid fa-chalkboard-teacher"></i>
+          <span>Classrooms</span>
+        </a>
+        <a class="nav-item" href="../dashboards/teacherdashboard.html" target="mainFrame" data-tooltip="Teacher Dashboard" id="navTeacherDash">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Teacher Home</span>
+        </a>
+      </nav>
+
+      <div class="nav-section-label" id="adminSectionLabel">ADMIN</div>
+      <nav class="nav" id="adminNavSection">
+        <a class="nav-item" href="users.html" target="mainFrame" data-tooltip="Users" id="navUsers">
+          <i class="fa-solid fa-users"></i>
+          <span>Users</span>
+          <span class="nav-badge">12</span>
+        </a>
+        <a class="nav-item" href="logs.html" target="mainFrame" data-tooltip="Logs" id="navLogs">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Logs</span>
+          <span class="nav-badge nav-badge-red">2</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="theme-toggle-wrapper">
+        <label class="theme-toggle-label" for="themeToggle">Dark Mode</label>
+        <div class="theme-icons">
+          <i class="fa-solid fa-moon"></i>
+          <input type="checkbox" id="themeToggle" class="theme-toggle" data-theme-toggle>
+          <i class="fa-solid fa-sun"></i>
+        </div>
+      </div>
+      <a class="nav-item" href="#" data-tooltip="Settings">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+      </a>
+      <a class="nav-item" href="#" id="logoutBtn" data-tooltip="Logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <script src="../js/themeToggle.js"></script>
+  <script>
+    (function(){
+      // toggle collapse
+      const btn = document.getElementById('toggleBtn');
+      const sidebar = document.getElementById('sidebar');
+      const adminLabel = document.getElementById('adminSectionLabel');
+      const adminNav   = document.getElementById('adminNavSection');
+      const dashboardLink = document.getElementById('dashboardLink');
+
+      btn && btn.addEventListener('click', ()=>{ sidebar.classList.toggle('collapsed'); });
+
+      function updateAdminLinks() {
+        const role = localStorage.getItem('studycraft-role') || 'student';
+        const isAdmin = role === 'admin';
+        const isTeacher = role === 'teacher';
+        if (adminLabel) adminLabel.style.display = isAdmin ? '' : 'none';
+        if (adminNav) adminNav.style.display = isAdmin ? '' : 'none';
+        // teacher section toggles
+        const teacherLabel = document.getElementById('teacherSectionLabel');
+        const teacherNav   = document.getElementById('teacherNavSection');
+        if (teacherLabel) teacherLabel.style.display = isTeacher ? '' : 'none';
+        if (teacherNav)   teacherNav.style.display   = isTeacher ? '' : 'none';
+
+        if (dashboardLink) {
+          if (isAdmin) {
+            dashboardLink.href = dashboardLink.dataset.adminHref;
+          } else if (isTeacher) {
+            dashboardLink.href = dashboardLink.dataset.teacherHref;
+          } else {
+            dashboardLink.href = dashboardLink.dataset.userHref;
+          }
+        }
+      }
+
+      // active link based on parent mainFrame
+      function setActive(){
+        try{
+          var p = '';
+          if(parent && parent.frames && parent.frames['mainFrame'] && parent.frames['mainFrame'].location){
+            p = parent.frames['mainFrame'].location.pathname.split('/').pop().toLowerCase();
+          }
+          document.querySelectorAll('.nav-item').forEach(a=>{
+            const href = (a.getAttribute('href')||'').split('/').pop().toLowerCase();
+            a.classList.toggle('active', href && href === p);
+          });
+        }catch(e){/* ignore cross-origin or during navigation */}
+      }
+
+      document.querySelectorAll('.nav-item').forEach(a=>a.addEventListener('click', ()=>{ setTimeout(setActive,200); }));
+      updateAdminLinks();
+      window.addEventListener('storage', updateAdminLinks);
+      setActive(); setInterval(setActive,700);
+    })();
+  </script>
+</body>
+</html>

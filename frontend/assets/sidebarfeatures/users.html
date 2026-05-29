@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCraft — Admin</title>
+  <link rel="stylesheet" href="../css/AdminDashboard.css">
+  <link rel="stylesheet" href="../css/themeToggle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <main class="main" style="padding: 24px;">
+    <section class="glass-box">
+      <div class="section-header">
+        <h3>Admin</h3>
+        <span class="section-sub">Manage StudyCraft users</span>
+      </div>
+      <p>This page is a dedicated users view for your frameset.</p>
+      <div class="user-list" style="min-height:220px;">
+        <div class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-info">
+            <strong>Jane Doe</strong>
+            <small>Student · Active</small>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot blue"></div>
+          <div class="activity-info">
+            <strong>John Smith</strong>
+            <small>Student · Offline</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/themeToggle.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const role = localStorage.getItem('studycraft-role');
+      if (role !== 'admin') {
+        window.location.href = '../dashboards/admindashboard.html';
+      }
+    });
+  </script>
+</body>
+</html>

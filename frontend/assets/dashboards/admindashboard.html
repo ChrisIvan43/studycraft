@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCraft — Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/AdminDashboard.css">
+  <link rel="stylesheet" href="../css/themeToggle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div class="dashboard">
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main" id="mainContent">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search users, logs, modules..." aria-label="Search">
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" id="toggleLogBtn" aria-label="Toggle log panel" title="Toggle Log Panel">
+          <i class="fa-solid fa-terminal"></i>
+        </button>
+        <button class="topbar-icon-btn" id="notifBtn" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="avatar" title="Admin">A</div>
+      </div>
+    </header>
+
+    <!-- ===================== WELCOME ===================== -->
+    <section class="welcome-card">
+      <div class="welcome-text">
+        <h2>Welcomeback, Admin</h2>
+        <p>Here's an overview of StudyCraft activity today.</p>
+        <div class="welcome-meta">
+          <div class="welcome-meta-item">
+            <i class="fa-solid fa-circle"></i>
+            <span id="adminSessionTimer">Session: 0h 0m 0s</span>
+          </div>
+          <div class="welcome-meta-item">
+            <i class="fa-solid fa-circle"></i>
+            <span id="adminTodayDate"></span>
+          </div>
+          <div class="welcome-meta-item red">
+            <i class="fa-solid fa-circle"></i>
+            <span>2 Security Alerts</span>
+          </div>
+        </div>
+      </div>
+      <div class="welcome-badge">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Admin</span>
+      </div>
+    </section>
+
+    <div class="glass-box">
+      <div class="section-header">
+        <h3>Video Support</h3>
+      </div>
+      <p>Meet with a student directly or join the shared admin support room instantly.</p>
+      <div class="quick-links">
+        <a class="quick-link" href="../VC/video_room.html">
+          <i class="fa-solid fa-video"></i>
+          <span>Open video room</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===================== MAIN GRID ===================== -->
+    <div class="main-grid">
+
+      <!-- LEFT: MODULE LINKS + USERS -->
+      <div class="main-grid-left">
+
+        <!-- MODULES -->
+        <div class="glass-box">
+          <div class="section-header">
+            <h3>App Modules</h3>
+            <span class="section-sub">Quick access</span>
+          </div>
+        </div>
+
+        <!-- RECENT USERS -->
+        <div class="glass-box">
+          <div class="section-header">
+            <h3>👥 Recent Users</h3>
+            <a href="#" class="section-link">View All →</a>
+          </div>
+          <div class="user-list" id="userList"></div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: ACTIVITY + CALENDAR -->
+      <div class="main-grid-right">
+
+        <!-- LIVE ACTIVITY -->
+        <div class="glass-box">
+          <div class="section-header">
+            <h3>Live Activity</h3>
+            <span class="live-dot-wrap">
+              <span class="live-dot"></span> Live
+            </span>
+          </div>
+          <div class="activity-list" id="activityList"></div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="glass-box">
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;margin-bottom:4px;">
+            Calendar
+          </h3>
+          <p class="cal-month-label" id="calMonthLabel"></p>
+          <div class="mini-calendar" id="miniCalendar"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ===================== LOG PANEL ===================== -->
+  <div class="log-panel" id="logPanel">
+
+    <div class="log-resizer-x" id="resizeX"></div>
+
+    <div class="log-header">
+      <span>Security Logs</span>
+      <select class="log-filter" id="logFilter">
+        <option>Today (24hrs)</option>
+        <option>1 day ago</option>
+        <option>2 days ago</option>
+        <option>3 days ago</option>
+      </select>
+    </div>
+
+    <div class="log-tabs">
+      <div class="log-tab active" data-tab="admin">Admin</div>
+      <div class="log-tab" data-tab="user">User</div>
+      <div class="log-tab" data-tab="security">Security</div>
+    </div>
+
+    <div class="log-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="logSearch" placeholder="Filter logs...">
+    </div>
+
+    <div class="log-content" id="logContent">
+      <div class="log-body" id="adminLogs"></div>
+      <div class="log-body" id="userLogs"     style="display:none;"></div>
+      <div class="log-body" id="securityLogs" style="display:none;"></div>
+    </div>
+
+    <div class="log-footer">
+      <span id="logCount">0 entries</span>
+      <button class="log-clear-btn" id="logClearBtn">Clear</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastMsg">Done</span>
+</div>
+
+<script src="../js/adminpage.js"></script>
+<script src="../js/themeToggle.js"></script>
+</body>
+</html>

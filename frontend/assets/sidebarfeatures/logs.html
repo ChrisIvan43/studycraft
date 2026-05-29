@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCraft — Logs</title>
+  <link rel="stylesheet" href="../css/AdminDashboard.css">
+  <link rel="stylesheet" href="../css/themeToggle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <main class="main" style="padding: 24px;">
+    <section class="glass-box">
+      <div class="section-header">
+        <h3>Logs</h3>
+        <span class="section-sub">Security & activity logs</span>
+      </div>
+      <p>This page is a dedicated logs view for your frameset.</p>
+      <div class="log-body" style="min-height:220px; padding: 16px; background: var(--surface); border-radius: 16px;">
+        <div class="log-entry">
+          <p><strong>2026-05-22 12:34</strong> — User login: jane.doe@example.com</p>
+        </div>
+        <div class="log-entry">
+          <p><strong>2026-05-22 11:02</strong> — Admin reviewed access logs</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/themeToggle.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const role = localStorage.getItem('studycraft-role');
+      if (role !== 'admin') {
+        window.location.href = '../dashboards/admindashboard.html';
+      }
+    });
+  </script>
+</body>
+</html>

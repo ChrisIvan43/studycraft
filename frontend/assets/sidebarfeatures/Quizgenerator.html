@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCraft — Quiz Generator</title>
+  <link rel="stylesheet" href="../css/Quizgenerator.css">
+  <link rel="stylesheet" href="../css/themeToggle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+</head>
+
+<body>
+<div class="dashboard">
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="page-title">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <div>
+          <h1>Quiz Generator</h1>
+          <p>Generate smart quizzes from your notes using AI</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="avatar" title="Admin">A</div>
+      </div>
+    </header>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="qz-layout">
+
+      <!-- LEFT PANEL -->
+      <div class="qz-left">
+
+        <!-- UPLOAD CARD -->
+        <div class="glass-box">
+          <h3><i class="fa-solid fa-upload"></i> Upload Notes</h3>
+          <p class="box-sub">Supports .txt, .pdf, .docx files.</p>
+
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-zone-inner">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span class="upload-zone-title">Drop files here</span>
+              <span class="upload-zone-sub">or click to browse</span>
+            </div>
+          </div>
+
+          <input type="file" id="fileInput" multiple hidden>
+
+          <div id="fileChip" class="file-chip" style="display:none;">
+            <i class="fa-solid fa-file-lines"></i>
+            <span id="fileChipText"></span>
+            <button class="chip-remove" id="removeFile" aria-label="Remove file">×</button>
+          </div>
+        </div>
+
+        <div class="glass-box chat-card">
+          <h3><i class="fa-solid fa-comments"></i> Hello Chat</h3>
+          <p>Ask the study assistant for a study tip or quiz suggestion while you prepare your notes.</p>
+        </div>
+
+        <!-- SETTINGS CARD -->
+        <div class="glass-box">
+          <h3><i class="fa-solid fa-sliders"></i> Quiz Settings</h3>
+
+          <div class="setting-row">
+            <label for="questionCount">Number of Questions</label>
+            <select id="questionCount">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="quizMode">Question Types</label>
+            <select id="quizMode">
+              <option value="mixed">Mixed (MCQ + T/F + Fill)</option>
+              <option value="mcq">Multiple Choice Only</option>
+              <option value="tf">True / False Only</option>
+              <option value="fill">Fill in the Blank Only</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" id="generateBtn" onclick="startQuiz()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Generate Quiz
+          </button>
+        </div>
+
+        <!-- SCORE CARD -->
+        <div class="glass-box score-card" id="scoreCard" style="display:none;">
+          <h3><i class="fa-solid fa-trophy"></i> Result</h3>
+          <div class="score-display">
+            <span class="score-num" id="scoreNum">0</span>
+            <span class="score-denom" id="scoreDenom">/0</span>
+          </div>
+          <div class="score-label" id="scoreLabel"></div>
+          <div class="progress-wrap" style="margin-top:12px;">
+            <div class="bar">
+              <div class="fill" id="scoreFill" style="width:0%"></div>
+            </div>
+          </div>
+          <button class="btn-secondary" onclick="retryQuiz()" style="margin-top:14px;">
+            <i class="fa-solid fa-rotate-left"></i> Retry
+          </button>
+        </div>
+
+        <!-- TIPS -->
+        <div class="glass-box tips-card">
+          <h3><i class="fa-solid fa-lightbulb"></i> Tips</h3>
+          <ul class="tips-list">
+            <li><i class="fa-solid fa-file-lines"></i> Use well-structured notes for better questions</li>
+            <li><i class="fa-solid fa-layer-group"></i> Mix question types for best practice</li>
+            <li><i class="fa-solid fa-keyboard"></i> Press Submit when done to see your score</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- RIGHT PANEL: QUIZ AREA -->
+      <div class="qz-right">
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3>No quiz yet</h3>
+          <p>Upload a file and click Generate Quiz to get started.</p>
+        </div>
+
+        <!-- LOADING -->
+        <div id="loading" class="loading-state" style="display:none;">
+          <div class="spinner"></div>
+          <p>Generating quiz<span class="dots"></span></p>
+        </div>
+
+        <!-- QUIZ BODY -->
+        <div id="quizBody" style="display:none;">
+
+          <!-- QUIZ HEADER BAR -->
+          <div class="quiz-header-bar">
+            <div class="quiz-meta">
+              <span id="quizMetaCount"></span>
+            </div>
+            <div class="quiz-progress-wrap">
+              <div class="bar" style="width:180px;">
+                <div class="fill" id="quizProgressFill" style="width:0%"></div>
+              </div>
+              <span id="quizProgressPct" style="font-size:0.78rem;color:var(--text-muted);">0%</span>
+            </div>
+          </div>
+
+          <!-- QUESTIONS -->
+          <div id="quiz" class="quiz-list"></div>
+
+          <!-- SUBMIT -->
+          <div class="submit-row">
+            <button class="btn-primary" id="submitBtn" onclick="submitQuiz()">
+              <i class="fa-solid fa-paper-plane"></i>
+              Submit Answers
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastMsg">Done</span>
+</div>
+
+<script src="../js/Quizgenerator.js"></script>
+<script src="../js/themeToggle.js"></script>
+</body>
+</html>

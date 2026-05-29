@@ -1,0 +1,181 @@
+/* ===================== THEME TOGGLE SWITCH ===================== */
+.theme-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  justify-content: space-between;
+}
+
+.theme-toggle-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  flex: 1;
+}
+
+.theme-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: all 0.3s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+}
+
+.theme-toggle:checked {
+  background: rgba(79,124,255,0.3);
+  border-color: rgba(79,124,255,0.5);
+}
+
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: left 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.theme-toggle:checked::after {
+  left: 22px;
+}
+
+.theme-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.theme-icons i {
+  width: 14px;
+  text-align: center;
+}
+
+/* ===================== LIGHT MODE THEME VARIABLES ===================== */
+:root[data-theme="light"] {
+  --bg-deep:        #f5f7ff;
+  --bg-mid:         #ebf0ff;
+  --bg-surface:     #ffffff;
+  --bg-card:        rgba(255,255,255,0.94);
+  --bg-card-h:      rgba(255,255,255,0.98);
+  --bg-card-hover:  rgba(248,250,255,0.96);
+  --border:         rgba(15,23,42,0.08);
+  --border-b:       rgba(15,23,42,0.12);
+  --border-bright:  rgba(100,116,139,0.28);
+  --accent:         #4f7cff;
+  --accent-2:       #6a5cff;
+  --accent-green:   #10b981;
+  --accent-amber:   #f59e0b;
+  --accent-red:     #ef4444;
+  --accent-purple:  #8b5cf6;
+  --text-1:         #102140;
+  --text-2:         #475569;
+  --text-3:         #6b7a99;
+  --text-primary:   #0f172a;
+  --text-muted:     #475569;
+  --text-dim:       #64748b;
+}
+
+:root[data-theme="light"] body {
+  background: linear-gradient(180deg, #f5f7ff 0%, #eef3ff 100%) !important;
+  color: var(--text-1);
+}
+
+:root[data-theme="light"] body::before {
+  background: radial-gradient(circle, rgba(79,124,255,0.12) 0%, transparent 70%) !important;
+}
+
+/* Landing page specific light mode */
+:root[data-theme="light"] .navbar.scrolled {
+  background: rgba(255,255,255,0.92) !important;
+}
+
+:root[data-theme="light"] .navbar {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .nav-link,
+:root[data-theme="light"] .menu-btn,
+:root[data-theme="light"] .theme-toggle-wrapper i {
+  color: var(--text-2);
+}
+
+:root[data-theme="light"] .nav-link:hover,
+:root[data-theme="light"] .nav-link.active,
+:root[data-theme="light"] .mobile-link:hover {
+  background: var(--bg-card);
+  color: var(--text-1);
+}
+
+:root[data-theme="light"] .btn-outline {
+  border-color: var(--border);
+  color: var(--text-2);
+}
+
+:root[data-theme="light"] .menu-btn {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] .mobile-menu {
+  background: rgba(255,255,255,0.98) !important;
+}
+
+:root[data-theme="light"] .ui-card {
+  background: var(--bg-surface);
+  border-color: var(--border-b);
+  box-shadow: 0 20px 40px rgba(15,23,42,0.09);
+}
+
+:root[data-theme="light"] .ui-card-main,
+:root[data-theme="light"] .ui-card-sm {
+  background: var(--bg-card);
+}
+
+:root[data-theme="light"] .ui-card-header,
+:root[data-theme="light"] .ui-card-controls,
+:root[data-theme="light"] .ui-label,
+:root[data-theme="light"] .ui-value,
+:root[data-theme="light"] .ui-score,
+:root[data-theme="light"] .ui-check {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .ui-flip-front {
+  background: linear-gradient(135deg, #ffffff, #f4f7ff);
+  border: 1px solid var(--border-b);
+}
+
+:root[data-theme="light"] .ui-flip-back {
+  background: linear-gradient(135deg, #eef2ff, #e5ecff);
+  border: 1px solid rgba(79,124,255,0.18);
+}
+
+:root[data-theme="light"] .ui-flip-front small,
+:root[data-theme="light"] .ui-flip-back small,
+:root[data-theme="light"] .ui-flip-front p,
+:root[data-theme="light"] .ui-flip-back p {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .ui-card-controls button {
+  background: rgba(15,23,42,0.05);
+  border-color: rgba(15,23,42,0.08);
+  color: var(--text-primary);
+}

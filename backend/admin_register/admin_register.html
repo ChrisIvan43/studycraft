@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Register</title>
+<style>
+body{font-family:sans-serif;background:#f5f5f5;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;}
+.container{background:white;padding:30px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1);width:350px;}
+h2{text-align:center;margin-bottom:20px;}
+input[type=text], input[type=email], input[type=password]{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px;}
+button{width:100%;padding:10px;background:#ff4500;color:white;border:none;border-radius:5px;cursor:pointer;font-size:16px;}
+button:hover{background:#e03e00;}
+.password-strength{font-size:12px;margin-top:-5px;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Admin Register</h2>
+<form id="admin-register-form" method="POST" action="admin_register.php">
+  <input type="text" name="fullname" placeholder="Full Name" required>
+  <input type="email" name="email" placeholder="Gmail" required>
+  <input type="text" name="cellphone" placeholder="Cellphone" required>
+  <input type="password" name="password" placeholder="Password" required id="password">
+  <div class="password-strength" id="password-strength"> </div>
+  <input type="password" name="confirm_password" placeholder="Confirm Password" required id="confirm-password">
+  
+  <!-- Hidden secret key -->
+  <input type="hidden" name="secret_key" value="MySuperSecretKey123">
+  
+  <button type="submit">Register Admin</button>
+</form>
+<p style="text-align:center;margin-top:10px;">
+  <a href="change_admin_password.html">Forgot Admin Password?</a>
+</p>
+</div>
+
+<script src="admin_register.js"></script>
+</body>
+</html>
