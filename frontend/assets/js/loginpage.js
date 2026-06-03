@@ -82,6 +82,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
+  // Read a cookie value by name
+  function getCookie(name) {
+    const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+    return v ? v.pop() : '';
+  }
+
   // ===================== PASSWORD STRENGTH =====================
   const regPassword   = document.getElementById("regPassword");
   const strengthWrap  = document.getElementById("strengthWrap");
@@ -183,31 +189,33 @@ document.addEventListener("DOMContentLoaded", () => {
     formData.append("email", email);
     formData.append("password", password);
 
+    // attach CSRF token from cookie if available
+    function getCookie(name) {
+      const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+      return v ? v.pop() : '';
+    }
+
+    const csrf = getCookie('XSRF-TOKEN');
+
     fetch("../backend/php/login.php", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      headers: { "Content-Type": "application/x-www-form-urlencoded", "X-CSRF-Token": csrf },
       credentials: "include",
       body: formData.toString()
     })
     .then(res => res.json())
     .then(data => {
       if (data.success) {
-        // Store user session data
-        localStorage.setItem('studycraft-user', JSON.stringify(data.user));
-        localStorage.setItem('studycraft-role', data.user.role);
-        localStorage.setItem('studycraft-token', data.token);
-        localStorage.setItem('studycraft-session-id', data.sessionId);
-
         const userName = data.user.name.split(' ')[0];
         showToast(`Welcome back, ${userName}! 🎉`);
 
         setTimeout(() => {
           if (data.user.role === 'admin') {
-            window.location.href = "../adminframeset.html";
+            window.location.href = "../adminframeset.php";
           } else if (data.user.role === 'teacher') {
-            window.location.href = "../teacherframeset.html";
+            window.location.href = "../teacherframeset.php";
           } else {
-            window.location.href = "../userframeset.html";
+            window.location.href = "../userframeset.php";
           }
         }, 800);
       } else {
@@ -312,9 +320,11 @@ document.addEventListener("DOMContentLoaded", () => {
     formData.append("password", pass);
     formData.append("confirm_password", confirm);
 
+    const csrf = getCookie('XSRF-TOKEN');
     fetch("../backend/php/register.php", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      headers: { "Content-Type": "application/x-www-form-urlencoded", "X-CSRF-Token": csrf },
+      credentials: "include",
       body: formData.toString()
     })
     .then(res => res.json())

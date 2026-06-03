@@ -9,9 +9,9 @@ if(!isset($_POST['secret_key']) || $_POST['secret_key']!==$SECRET_KEY){
 }
 
 // Collect inputs
-$fullname = $_POST['fullname'];
+$name = $_POST['fullname'];
 $email = $_POST['email'];
-$cellphone = $_POST['cellphone'];
+$phone = $_POST['cellphone'];
 $password = $_POST['password'];
 $confirm_password = $_POST['confirm_password'];
 
@@ -35,9 +35,9 @@ $hashed = password_hash($password, PASSWORD_DEFAULT);
 $is_verified = 1;
 
 // Insert admin
-$stmt = $conn->prepare("INSERT INTO users (fullname,email,cellphone,password,role,is_verified) VALUES (?,?,?,?,?,?)");
+$stmt = $conn->prepare("INSERT INTO users (name,email,phone,password,role,is_active) VALUES (?,?,?,?,?,?)");
 $role = 'admin';
-$stmt->bind_param("sssssi",$fullname,$email,$cellphone,$hashed,$role,$is_verified);
+$stmt->bind_param("sssssi",$name,$email,$phone,$hashed,$role,$is_verified);
 
 if($stmt->execute()){
     echo "Admin registration success!";

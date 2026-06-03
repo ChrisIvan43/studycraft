@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     resultBox.textContent = '';
 
+    const csrf = (document.cookie.match('(^|;)\\s*XSRF-TOKEN\\s*=\\s*([^;]+)')||[]).pop() || '';
+
     const file = fileInput.files && fileInput.files[0];
     if (!file) {
       showResult('Please select a file to upload.', true);
@@ -30,7 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const upRes = await fetch('../backend/php/upload.php', {
         method: 'POST',
         body: fd,
-        credentials: 'include'
+        credentials: 'include',
+        headers: { 'X-CSRF-Token': csrf }
       });
       const upJson = await upRes.json();
       if (!upJson.success) {
@@ -41,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showResult('Processing file...');
       const procRes = await fetch('../backend/php/process_upload.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
         credentials: 'include',
         body: JSON.stringify({ upload_id: upJson.upload_id })
       });
@@ -60,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showResult('Generating AI output...');
       const aiRes = await fetch('../backend/php/ai_process.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
         credentials: 'include',
         body: JSON.stringify({ text, feature: featureSel.value, length: lengthSel.value, save: saveChk.checked })
       });

@@ -13,6 +13,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// CSRF protection
+require_csrf();
+
 if (!isset($_FILES['file'])) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => 'No file uploaded']);

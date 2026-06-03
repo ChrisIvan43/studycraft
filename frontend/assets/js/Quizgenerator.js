@@ -583,9 +583,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function saveQuiz(questions) {
     try {
+      const csrf = (document.cookie.match('(^|;)\\s*XSRF-TOKEN\\s*=\\s*([^;]+)')||[]).pop() || '';
       const response = await fetch("../backend/php/save_quiz.php", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
         credentials: "include",
         body: JSON.stringify({
           title: "AI Quiz",

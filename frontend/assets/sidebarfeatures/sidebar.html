@@ -25,7 +25,10 @@
 
       <div class="nav-section-label">MAIN</div>
       <nav class="nav">
-        <a class="nav-item" id="dashboardLink" href="../dashboards/userdashboard.html" target="mainFrame" data-tooltip="Dashboard" data-user-href="../dashboards/userdashboard.html" data-teacher-href="../dashboards/teacherdashboard.html" data-admin-href="../dashboards/admindashboard.html">
+        <a class="nav-item" href="../dashboards/userdashboard.html" target="mainFrame" data-tooltip="Dashboard" id="dashboardLink"
+           data-user-href="../dashboards/userdashboard.html"
+           data-teacher-href="../dashboards/teacherdashboard.html"
+           data-admin-href="../dashboards/admindashboard.html">
           <i class="fa-solid fa-house"></i>
           <span>Dashboard</span>
         </a>
@@ -145,8 +148,40 @@
       }
 
       document.querySelectorAll('.nav-item').forEach(a=>a.addEventListener('click', ()=>{ setTimeout(setActive,200); }));
+
+      // Determine role server-side and update links (avoid trusting localStorage)
+      function updateAdminLinks() {
+        fetch('../../../backend/php/verify_session.php', { method: 'GET', credentials: 'include' })
+          .then(r => r.json())
+          .then(data => {
+            const role = data && data.valid && data.user ? (data.user.role || 'student') : 'student';
+            const isAdmin = role === 'admin';
+            const isTeacher = role === 'teacher';
+            if (adminLabel) adminLabel.style.display = isAdmin ? '' : 'none';
+            if (adminNav) adminNav.style.display = isAdmin ? '' : 'none';
+            const teacherLabel = document.getElementById('teacherSectionLabel');
+            const teacherNav   = document.getElementById('teacherNavSection');
+            if (teacherLabel) teacherLabel.style.display = isTeacher ? '' : 'none';
+            if (teacherNav)   teacherNav.style.display   = isTeacher ? '' : 'none';
+
+            if (dashboardLink) {
+              if (isAdmin) {
+                dashboardLink.href = dashboardLink.dataset.adminHref;
+              } else if (isTeacher) {
+                dashboardLink.href = dashboardLink.dataset.teacherHref;
+              } else {
+                dashboardLink.href = dashboardLink.dataset.userHref;
+              }
+            }
+          })
+          .catch(() => {
+            // default to student view on error
+            if (adminLabel) adminLabel.style.display = 'none';
+            if (adminNav) adminNav.style.display = 'none';
+          });
+      }
+
       updateAdminLinks();
-      window.addEventListener('storage', updateAdminLinks);
       setActive(); setInterval(setActive,700);
     })();
   </script>

@@ -12,6 +12,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Validate CSRF for state-changing requests
+require_csrf();
+
 $payload = json_decode(file_get_contents('php://input'), true);
 $feature = trim($payload['feature'] ?? 'summary');
 $content = trim($payload['content'] ?? '');

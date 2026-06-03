@@ -15,6 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 session_start();
 requireLogin();
+// CSRF protection
+require_csrf();
 
 $payload = json_decode(file_get_contents('php://input'), true);
 $text = isset($payload['text']) ? trim($payload['text']) : '';

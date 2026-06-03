@@ -96,11 +96,24 @@
       btn && btn.addEventListener('click', ()=>{ sidebar.classList.toggle('collapsed'); });
 
       function updateAdminLinks() {
-        if (adminLabel) adminLabel.style.display = '';
-        if (adminNav) adminNav.style.display = '';
-        if (dashboardLink) {
-          dashboardLink.href = dashboardLink.dataset.adminHref;
-        }
+        fetch('../../../backend/php/verify_session.php', { method: 'GET', credentials: 'include' })
+          .then(r => r.json())
+          .then(data => {
+            const role = data && data.valid && data.user ? (data.user.role || 'admin') : 'admin';
+            const isAdmin = role === 'admin';
+            const isTeacher = role === 'teacher';
+            if (adminLabel) adminLabel.style.display = isAdmin ? '' : 'none';
+            if (adminNav) adminNav.style.display = isAdmin ? '' : 'none';
+            if (dashboardLink) {
+              if (isAdmin) dashboardLink.href = dashboardLink.dataset.adminHref;
+              else if (isTeacher) dashboardLink.href = dashboardLink.dataset.teacherHref;
+              else dashboardLink.href = dashboardLink.dataset.userHref;
+            }
+          })
+          .catch(() => {
+            if (adminLabel) adminLabel.style.display = '';
+            if (adminNav) adminNav.style.display = '';
+          });
       }
 
       // active link based on parent mainFrame

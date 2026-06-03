@@ -133,9 +133,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const formData = new FormData();
     formData.append('file', file);
 
+    const csrf = (document.cookie.match('(^|;)\\s*XSRF-TOKEN\\s*=\\s*([^;]+)')||[]).pop() || '';
     const response = await fetch("../backend/php/upload.php", {
       method: "POST",
       credentials: "include",
+      headers: { 'X-CSRF-Token': csrf },
       body: formData
     });
 
@@ -224,9 +226,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function fetchAIAnalysis(text, lengthSetting) {
+    const csrf = (document.cookie.match('(^|;)\\s*XSRF-TOKEN\\s*=\\s*([^;]+)')||[]).pop() || '';
     const response = await fetch("../backend/php/ai_process.php", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
       credentials: "include",
       body: JSON.stringify({
         feature: "summary",
@@ -254,9 +257,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function saveSummary(content, keywords, bullets) {
     try {
+      const csrf = (document.cookie.match('(^|;)\\s*XSRF-TOKEN\\s*=\\s*([^;]+)')||[]).pop() || '';
       const response = await fetch("../backend/php/save_summary.php", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
         credentials: "include",
         body: JSON.stringify({
           feature: "summary",

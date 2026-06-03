@@ -12,6 +12,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// CSRF protection
+require_csrf();
+
 $input = json_decode(file_get_contents('php://input'), true) ?: [];
 $uploadId = isset($input['upload_id']) ? (int)$input['upload_id'] : 0;
 if (!$uploadId) {

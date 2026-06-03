@@ -14,17 +14,27 @@ function sendOTP($email, $otp) {
     try {
         $mail->isSMTP();
         $mail->SMTPDebug = 2; // change to 2 if debugging
-        $mail->Host       = 'smtp.gmail.com';
+        $mailHost = getenv('MAIL_HOST') ?: 'smtp.gmail.com';
+        $mailPort = getenv('MAIL_PORT') ?: 587;
+        $mailUser = getenv('MAIL_USER') ?: null;
+        $mailPass = getenv('MAIL_PASS') ?: null;
+        $mailFrom = getenv('MAIL_FROM') ?: $mailUser;
+        $mailFromName = getenv('MAIL_FROM_NAME') ?: 'StudyCraft';
+
+        if (empty($mailUser) || empty($mailPass)) {
+            error_log('Mailer not configured: MAIL_USER or MAIL_PASS missing');
+            return false;
+        }
+
+        $mail->Host       = $mailHost;
         $mail->SMTPAuth   = true;
-
-        $mail->Username   = 'ivanmanlunas43@gmail.com';
-        $mail->Password   = 'ucyfmtuoncapsmjr';
-
+        $mail->Username   = $mailUser;
+        $mail->Password   = $mailPass;
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port       = 587;
+        $mail->Port       = $mailPort;
 
-        $mail->setFrom('ivanmanlunas43@gmail.com', 'StudyCraft');
-        $mail->addReplyTo('ivanmanlunas43@gmail.com', 'StudyCraft Support');
+        $mail->setFrom($mailFrom, $mailFromName);
+        $mail->addReplyTo($mailFrom, $mailFromName . ' Support');
         $mail->addAddress($email);
 
         $mail->isHTML(true);

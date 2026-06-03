@@ -16,27 +16,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ===================== SESSION VERIFICATION =====================
   function checkSession() {
-    const token = localStorage.getItem('studycraft-token');
-    const user = localStorage.getItem('studycraft-user');
-
-    if (!token || !user) {
-      window.location.href = "../loginpage.html";
-      return;
-    }
-
     fetch("../backend/php/verify_session.php", {
       method: "GET",
       credentials: "include"
     })
-    .then(res => res.json())
+    .then(res => {
+      if (!res.ok) throw new Error('Not authenticated');
+      return res.json();
+    })
     .then(data => {
       if (!data.valid) {
-        localStorage.clear();
-        window.location.href = "../loginpage.html";
+        window.location.href = "../loginpage.php";
       }
     })
-    .catch(err => {
-      console.error("Session check failed:", err);
+    .catch(() => {
+      window.location.href = "../loginpage.php";
     });
   }
 
@@ -331,11 +325,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // ===================== LOGOUT =====================
   const logoutBtn = document.getElementById("logoutBtn");
   if (logoutBtn) {
-    logoutBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      localStorage.removeItem(SESSION_KEY);
-      showToast("Logged out. See you soon! 👋");
-    });
+      logoutBtn.addEventListener("click", async (e) => {
+        e.preventDefault();
+        const csrf = (document.cookie.match('(^|;)\\s*XSRF-TOKEN\\s*=\\s*([^;]+)')||[]).pop() || '';
+        try {
+          await fetch('../backend/php/logout.php', { method: 'POST', credentials: 'include', headers: { 'X-CSRF-Token': csrf } });
+        } catch (err) {
+          console.warn('Logout request failed', err);
+        }
+        localStorage.removeItem(SESSION_KEY);
+        showToast("Logged out. See you soon! 👋");
+        setTimeout(() => { window.location.href = "../loginpage.php"; }, 800);
+      });
   }
 
   // ===================== NOTIFICATIONS =====================

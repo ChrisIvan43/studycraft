@@ -3,6 +3,13 @@ header('Content-Type: application/json');
 require_once 'db.php';
 require_once 'auth.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    jsonResponse(['success' => false, 'message' => 'Method not allowed'], 405);
+}
+
+// CSRF protection for logout
+require_csrf();
+
 if (isLoggedIn()) {
     try {
         $stmt = $pdo->prepare("DELETE FROM sessions WHERE token = ?");
